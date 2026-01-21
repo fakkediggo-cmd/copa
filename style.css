@@ -1,0 +1,245 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+}
+
+/***/
+
+.header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    background: rgb(42, 33, 30);
+    padding: 25px;
+    width: 100%;
+}
+
+.menu{
+    display: flex;
+    list-style: none;
+}
+
+.menu li{
+    margin-left: 10px;
+}
+
+.menu li a{
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+    padding: 20px 15px;
+    transition: 0.3s;
+}
+
+.menu a:hover{
+    background: white;
+    color: #000000;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.dropbtn{
+    border: none;
+    cursor: pointer;
+    padding: 10px 15px ;
+}
+
+.dropbtn:hover{
+    background: white;
+    color: #333;
+}
+
+.dropdown{
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-content{
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    background: #333;
+
+    width: 150px;
+    height: 100vh;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: 0.3s ease;
+
+    overflow: hidden;
+    transition: max-height 0.4 ease, opacity 0.3 ease;
+    opacity: 0;
+}
+
+.dropdown-content a{
+    display: block;
+    padding: 10px;
+    color: white;
+    text-decoration: none;
+}
+
+.dropdown:hover .dropdown-content{
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.carousel{
+    position: relative;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+}
+
+/*------*/
+
+.team{
+    margin: 0 auto;
+    position: absolute;
+    inset: 0;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+
+    transform: translateX(100%);
+    transition: transform 0.5s ease;
+}
+
+img{
+    border:3px solid #ffffff5b;
+    border-radius: 10px;
+}
+
+.flag {
+  position: fixed;
+  top: -50px;
+  font-size: 2rem;
+  animation: fall linear forwards;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+
+.card{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 13px;
+}
+
+.card{
+    border: 2px solid #ffffff;
+    background: rgba(255, 255, 255, 0.176);
+    padding: 10px;
+    border-radius: 20px;
+    backdrop-filter: blur(6px);
+}
+
+.card img{
+    width: 300px;
+    max-width: 80vh;
+}
+
+.team.active{
+    transform: translateX(0);
+}
+
+.team.left{
+    transform: translateX(-100%);
+}
+
+.team h2{
+    padding: 20px 0px;
+    font-size: 27px;
+}
+
+.team h3{
+    color: white;
+}
+
+.team p{ 
+    color: white;
+    max-width: 400px;
+    text-align: center;
+}
+
+/**/
+[data-team="brasil"]{
+    background: linear-gradient(to bottom, #009B3A, #FFD700, #002776);
+}
+[data-team="brasil"] h2{
+    color: white;
+}
+[data-team="brasil"] h3{
+    color: #000000;
+}
+
+/**/
+
+[data-team="espanha"]{
+    background: linear-gradient(
+    to bottom,
+    #AA151B 25%,   /* Faixa Vermelha Superior */
+    #F1BF00 25%,   /* Início Faixa Amarela */
+    #F1BF00 75%,   /* Fim Faixa Amarela */
+    #AA151B 75%);
+}
+[data-team="espanha"] h2{
+    color: white;
+}
+[data-team="espanha"] h3{
+    color: #000000;
+}
+
+/**/
+[data-team="franca"]{
+    background: linear-gradient(to left, #FF0000, #FFFFFF, #0000FF);
+}
+[data-team="franca"] p{
+    color: #333;
+}
+[data-team="franca"] h2{
+    color: #aa1515;
+}
+[data-team="franca"] h3{
+    color: #1e1f39;
+}
+/**/
+
+/**/
+[data-team="argentina"]{
+    background-image: linear-gradient(
+  to bottom,
+  #6CACE4 0%, #6CACE4 33.33%,
+  #FFFFFF 33.33%, #FFFFFF 66.66%,
+  #6CACE4 66.66%, #6CACE4 100%
+);
+}
+
+[data-team="argentina"] p{
+    color: #333333;
+}
+[data-team="argentina"] h3{
+    color: #1c1b1b;
+}
+[data-team="argentina"] h2{
+    color: #ffffff;
+}
+
+/**/
